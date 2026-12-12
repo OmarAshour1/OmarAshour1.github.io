@@ -78,6 +78,9 @@ figure{margin:0}
 .metric{background:var(--soft);border-radius:12px;padding:18px}
 .metric b{display:block;font-size:clamp(28px,3.4vw,36px);font-weight:800;color:var(--acc);line-height:1.1}
 .metric span{font-size:14px;color:var(--mute)}
+.side{display:grid;gap:14px;align-content:start}
+.video{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0b0d12}
+.video iframe{width:100%;height:100%;border:0;display:block}
 .badge{display:inline-block;background:var(--acc2);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column}
@@ -203,14 +206,20 @@ footer{background:#0a2f52;color:#b8cbe0;font-size:14px;padding:22px 0}
         </ul>
         <ul class="stack"><li>Angular</li><li>Python</li><li>OpenCV</li><li>Spring Boot</li></ul>
         <div class="btns">
-          <a class="btn solid" href="https://github.com/OmarAshour1/NASA-HEALTH-MONITORING" target="_blank" rel="noopener">Code on GitHub</a>
+          <a class="btn solid" href="https://youtu.be/FP9D0GLh3Zo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch video demo</a>
+          <a class="btn" href="https://github.com/OmarAshour1/NASA-HEALTH-MONITORING" target="_blank" rel="noopener">Code on GitHub</a>
         </div>
       </div>
-      <div class="metrics">
-        <div class="metric"><b>2nd</b><span>Place, Alexandria local event</span></div>
-        <div class="metric"><b>1 day</b><span>From idea to working demo</span></div>
-        <div class="metric"><b>4</b><span>Body regions monitored</span></div>
-        <div class="metric"><b>18</b><span>Steps in the voice triage protocol</span></div>
+      <div class="side">
+        <div class="video">
+          <iframe src="https://www.youtube-nocookie.com/embed/FP9D0GLh3Zo" title="Astropital video demo" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </div>
+        <div class="metrics">
+          <div class="metric"><b>2nd</b><span>Place, Alexandria local event</span></div>
+          <div class="metric"><b>1 day</b><span>From idea to working demo</span></div>
+          <div class="metric"><b>4</b><span>Body regions monitored</span></div>
+          <div class="metric"><b>18</b><span>Steps in the voice triage protocol</span></div>
+        </div>
       </div>
     </article>
 
