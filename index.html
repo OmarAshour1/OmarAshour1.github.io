@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omar Ashour | Software Engineering &amp; Machine Learning</title>
+<meta name="claude:search" content="A personal portfolio website for a computer engineering student, showing machine learning and software projects, experience, awards, skills and contact links. Visitors read project summaries with results, open GitHub repositories and a live demo, and download the CV. Clean white layout with a large portrait photo on a blue block, blue accents and project cards; similar to a developer resume site.">
+<meta name="description" content="Omar Ashour: Computer & Communication Engineering student at Alexandria University building software and machine learning systems. Projects, experience, awards and contact.">
+<meta property="og:title" content="Omar Ashour | Software Engineering & Machine Learning">
+<meta property="og:description" content="Projects, experience and contact links of Omar Ashour, Computer & Communication Engineering student at Alexandria University.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://omarashour1.github.io/">
+<meta property="og:image" content="https://omarashour1.github.io/photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#f3f6fa;--ink:#10131a;--mute:#4a5262;--line:#dfe4ec;--acc:#0b4f8a;--acc2:#c1121f;--r:14px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+h1,h2,h3{line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:28px}
+h3{font-size:21px;font-weight:700}
+p{margin:0 0 14px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,8vw,96px) 0}
+.alt{background:var(--soft)}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font-weight:800;font-size:19px;color:var(--ink);text-decoration:none;margin-right:auto}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:8px}
+.links a:hover{background:var(--soft)}
+@media(max-width:820px){.links{display:none}}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid var(--acc);color:var(--acc);background:#fff}
+.btn.solid{background:var(--acc);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+
+/* hero */
+.hero{padding:clamp(40px,6vw,72px) 0 clamp(48px,7vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-block;font-weight:600;font-size:15px;color:var(--acc);background:#e8f0f8;padding:6px 14px;border-radius:999px;margin-bottom:20px}
+.hero h1{font-size:clamp(40px,6.4vw,64px);font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+.role{font-size:clamp(19px,2.2vw,23px);font-weight:600;color:var(--acc);margin-bottom:18px}
+.lead{color:var(--mute);max-width:60ch;margin-bottom:28px}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+.facts b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.facts span{font-size:14px;color:var(--mute)}
+figure{margin:0}
+.photo{position:relative;max-width:460px;justify-self:center;width:100%}
+.photo::before{content:"";position:absolute;inset:28px -18px -18px 28px;background:var(--acc);border-radius:22px;z-index:0}
+.photo img{position:relative;z-index:1;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%;border-radius:22px;box-shadow:0 18px 40px rgba(16,19,26,.18)}
+.photo figcaption{position:absolute;z-index:2;left:-14px;bottom:28px;background:#fff;border-radius:12px;padding:12px 16px;box-shadow:0 10px 26px rgba(16,19,26,.16);font-size:14px;line-height:1.35;color:var(--mute)}
+.photo figcaption b{display:block;color:var(--ink);font-size:16px}
+@media(max-width:860px){.photo{max-width:380px}}
+
+/* projects */
+.feature{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,3.5vw,40px);margin-bottom:24px}
+@media(max-width:860px){.feature{grid-template-columns:minmax(0,1fr)}}
+.kicker{font-size:14px;font-weight:600;color:var(--mute);margin-bottom:8px}
+.feature h3{font-size:clamp(24px,3vw,30px);margin-bottom:12px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px;padding:0;list-style:none}
+.stack li{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.feature ul.pts{margin:0 0 20px;padding-left:20px;color:var(--mute)}
+.feature ul.pts li{margin-bottom:6px}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
+.metric{background:var(--soft);border-radius:12px;padding:18px}
+.metric b{display:block;font-size:clamp(28px,3.4vw,36px);font-weight:800;color:var(--acc);line-height:1.1}
+.metric span{font-size:14px;color:var(--mute)}
+.badge{display:inline-block;background:var(--acc2);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column}
+.card p{color:var(--mute);font-size:16px}
+.card .stack{margin:4px 0 18px}
+.card .more{margin-top:auto;font-weight:600;text-decoration:none}
+.card .more:hover{text-decoration:underline}
+
+/* timeline */
+.tl{display:grid;gap:20px}
+.item{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px;padding:24px 0;border-top:1px solid var(--line)}
+@media(max-width:700px){.item{grid-template-columns:minmax(0,1fr);gap:6px}}
+.when{font-weight:600;color:var(--mute);font-size:15px}
+.item h3{margin-bottom:4px}
+.org{color:var(--acc);font-weight:600;margin-bottom:10px}
+.item ul{margin:0;padding-left:20px;color:var(--mute)}
+
+/* awards & skills */
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}
+.award{border-left:4px solid var(--acc2);background:#fff;padding:22px 24px;border-radius:0 12px 12px 0}
+.award.blue{border-color:var(--acc)}
+.award b{display:block;font-size:26px;font-weight:800;line-height:1.15;margin-bottom:6px}
+.award span{color:var(--mute);font-size:16px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px}
+.skills h3{font-size:17px;margin-bottom:12px}
+.skills .stack{margin:0}
+.skills .stack li{background:#fff;border:1px solid var(--line);font-size:14px}
+
+/* contact */
+.contact{background:var(--acc);color:#fff}
+.contact h2{color:#fff;margin-bottom:12px}
+.contact p{color:#d6e4f2;max-width:56ch;margin-bottom:28px}
+.contact .btn{border-color:#fff;color:#fff;background:transparent}
+.contact .btn.solid{background:#fff;color:var(--acc)}
+.mail{display:block;margin-top:22px;color:#fff;font-weight:600;overflow-wrap:anywhere}
+footer{background:#0a2f52;color:#b8cbe0;font-size:14px;padding:22px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="logo" href="#top">Omar Ashour</a>
+    <div class="links">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#awards">Awards</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn solid" href="Omar_Ashour_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">Open to internships &amp; part-time roles</span>
+      <h1>Omar Ashour</h1>
+      <p class="role">Software Engineering, Machine Learning &amp; Data Analysis</p>
+      <p class="lead">Computer &amp; Communication Engineering student at Alexandria University. I build software in C/C++, Python and Angular, and deep-learning systems that work outside the notebook: from a deployed medical-imaging model to a NASA Space Apps award-winning platform.</p>
+      <div class="btns">
+        <a class="btn solid" href="#projects">View projects</a>
+        <a class="btn" href="https://github.com/OmarAshour1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/omar-ashour-382246379" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+      </div>
+      <div class="facts">
+        <div><b>3.95</b><span>GPA out of 4.0</span></div>
+        <div><b>2nd</b><span>NASA Space Apps, Alexandria</span></div>
+        <div><b>0.898</b><span>QWK of RetinoGrade AI</span></div>
+      </div>
+    </div>
+
+    <figure class="photo">
+      <img src="photo.jpg" alt="Omar Ashour" width="731" height="828">
+      <figcaption><b>Alexandria, Egypt</b>Computer &amp; Communication Engineering</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="alt">
+  <div class="wrap">
+    <h2>Projects</h2>
+
+    <article class="feature">
+      <div>
+        <p class="kicker">Machine learning · DEPI graduation project · team of 6</p>
+        <h3>RetinoGrade AI: diabetic retinopathy grading</h3>
+        <p>An end-to-end screening system that grades diabetic retinopathy (0–4) from a single retinal photo, rejects unusable photos, raises referral flags and shows a Grad-CAM heatmap of what the model looked at. Deployed on Microsoft Azure.</p>
+        <ul class="pts">
+          <li><strong>I built the image-quality gate</strong>: an EfficientNetB0 classifier trained on EyeQ labels (good / usable / reject) that stops 89% of ungradable photos before grading.</li>
+          <li><strong>I built the preprocessing pipeline</strong> (border crop, square padding, 384 px resize, CLAHE contrast) shared by training and inference, and helped fine-tune the grading model.</li>
+          <li>Honest evaluation: grouped 5-fold cross-validation, data-leak removal, model frozen before a one-shot test on held-out and external datasets.</li>
+        </ul>
+        <ul class="stack"><li>Python</li><li>TensorFlow / Keras</li><li>EfficientNet</li><li>OpenCV</li><li>scikit-learn</li><li>Pandas</li><li>Streamlit</li></ul>
+        <div class="btns">
+          <a class="btn solid" href="https://retinograde-ai.blueflower-e9591803.francecentral.azurecontainerapps.io/" target="_blank" rel="noopener">Live demo</a>
+          <a class="btn" href="https://github.com/OmarAshour1/Diabetic-Retinopathy-Project" target="_blank" rel="noopener">Code on GitHub</a>
+        </div>
+      </div>
+      <div class="metrics" aria-label="Results on the held-out test set">
+        <div class="metric"><b>0.898</b><span>QWK, held-out APTOS test</span></div>
+        <div class="metric"><b>83.8%</b><span>Grading accuracy</span></div>
+        <div class="metric"><b>0.985</b><span>AUC for referable cases</span></div>
+        <div class="metric"><b>94.2%</b><span>Quality-gate accuracy on unseen patients</span></div>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div>
+        <span class="badge">2nd place · NASA Space Apps Challenge 2026, Alexandria</span>
+        <p class="kicker">Software + AI · 1-day hackathon · team of 4</p>
+        <h3>Astropital: astronaut health monitoring</h3>
+        <p>A health-monitoring and emergency-triage platform for astronauts on long missions. It compares every reading with the crew member's own baseline, catches slow decline before it becomes an emergency, plans daily training, and guides the crew through a voice-driven triage checklist.</p>
+        <ul class="pts">
+          <li><strong>I developed the Z-score anomaly detection</strong> that flags readings against each astronaut's personal baseline (warning at 2.5σ, alert at 3.0σ on two readings in a row).</li>
+          <li><strong>I built parts of the Angular frontend</strong> for the crew health dashboard.</li>
+          <li>Helped build the OpenCV camera coach that counts exercise reps and checks form through the webcam.</li>
+        </ul>
+        <ul class="stack"><li>Angular</li><li>Python</li><li>OpenCV</li><li>Spring Boot</li></ul>
+        <div class="btns">
+          <a class="btn solid" href="https://github.com/OmarAshour1/NASA-HEALTH-MONITORING" target="_blank" rel="noopener">Code on GitHub</a>
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><b>2nd</b><span>Place, Alexandria local event</span></div>
+        <div class="metric"><b>1 day</b><span>From idea to working demo</span></div>
+        <div class="metric"><b>4</b><span>Body regions monitored</span></div>
+        <div class="metric"><b>18</b><span>Steps in the voice triage protocol</span></div>
+      </div>
+    </article>
+
+    <div class="grid">
+      <article class="card">
+        <p class="kicker">Java · OOP · team of 4</p>
+        <h3>Mars-Ops colony simulator</h3>
+        <p>A console simulator of a Mars colony built with object-oriented design: habitats, labs and power stations, human crew and robots, shared resources, missions and emergencies (oxygen leaks, fires, rover breakdowns, medical cases), all driven by a time step.</p>
+        <ul class="stack"><li>Java</li><li>OOP</li><li>Inheritance &amp; polymorphism</li></ul>
+        <a class="more" href="https://github.com/OmarAshour1/Mars-Ops" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+      <article class="card">
+        <p class="kicker">C · team of 4</p>
+        <h3>Bank Management System</h3>
+        <p>A menu-driven banking system with encrypted employee login, account management, deposits, withdrawals and transfers with balance checks, keyword search, transaction reports and sorting, all stored with file I/O.</p>
+        <ul class="stack"><li>C</li><li>File I/O</li><li>Structured programming</li></ul>
+        <a class="more" href="https://github.com/OmarAshour1/Bank-Management-System" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+      <article class="card">
+        <p class="kicker">C · data structures</p>
+        <h3>Technical Dictionary (AVL Tree)</h3>
+        <p>A self-balancing AVL tree in C with O(log n) lookup and insertion, powering a spell-checker that parses full sentences, flags unknown words and suggests corrections.</p>
+        <ul class="stack"><li>C</li><li>AVL trees</li><li>Algorithms</li><li>Dynamic memory</li></ul>
+        <a class="more" href="https://github.com/OmarAshour1/Technical-Dictionary-AVL" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience &amp; education</h2>
+    <div class="tl">
+      <div class="item">
+        <p class="when">July 2026 – Dec. 2026</p>
+        <div>
+          <h3>Artificial Intelligence Intern</h3>
+          <p class="org">Digital Egypt Pioneers Initiative (DEPI) · AI &amp; Data Science track (Microsoft Machine Learning)</p>
+          <ul>
+            <li>Completed intensive training in machine learning and deep learning: supervised learning, model evaluation, and building models with TensorFlow/Keras.</li>
+            <li>Delivered the graduation project, RetinoGrade AI, in a team of 6; owned the image-quality gate and the data preprocessing pipeline.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="item">
+        <p class="when">July 2026 – Present</p>
+        <div>
+          <h3>Public Relations Member</h3>
+          <p class="org">IEEE Computer Society Chapter (CSC), Alexandria</p>
+          <ul>
+            <li>Coordinate company visits for chapter members with leading companies, including Valeo, Vodafone and Orange.</li>
+            <li>Reach out to industry professionals to host and produce a chapter podcast.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="item">
+        <p class="when">Sept. 2024 – June 2028</p>
+        <div>
+          <h3>B.Sc. Computer and Communication Engineering</h3>
+          <p class="org">Alexandria University, Faculty of Engineering · GPA 3.95 / 4.0</p>
+          <ul>
+            <li>Coursework: Data Structures, Programming, Digital Logic Circuits, Signals and Systems, Control Systems, Discrete Structures, Linear Algebra, Probability &amp; Statistics.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards" class="alt">
+  <div class="wrap">
+    <h2>Awards &amp; certifications</h2>
+    <div class="awards">
+      <div class="award"><b>2nd Place</b><span>NASA Space Apps Challenge 2026, Alexandria · team of 4 · project: Astropital</span></div>
+      <div class="award"><b>22nd Overall</b><span>ECPC Qualifications 2025 (Egyptian Collegiate Programming Contest) · team of 3 · 12th on contest day</span></div>
+      <div class="award blue"><b>Coursera</b><span>Supervised Machine Learning: Regression and Classification · Machine Learning Specialization · Sept. 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Languages</h3><ul class="stack"><li>C</li><li>C++</li><li>Python</li><li>Java</li></ul></div>
+      <div><h3>Machine learning &amp; data analysis</h3><ul class="stack"><li>TensorFlow</li><li>Keras</li><li>scikit-learn</li><li>OpenCV</li><li>NumPy</li><li>Pandas</li></ul></div>
+      <div><h3>Frameworks &amp; tools</h3><ul class="stack"><li>Angular</li><li>JavaFX</li><li>Streamlit</li><li>Git</li><li>GitHub</li><li>Kaggle</li><li>Google Colab</li></ul></div>
+      <div><h3>Core concepts</h3><ul class="stack"><li>Data structures &amp; algorithms</li><li>Deep learning (CNNs, transfer learning)</li><li>Model evaluation</li><li>Explainable AI (Grad-CAM)</li><li>Signal processing</li><li>Digital logic design</li></ul></div>
+      <div><h3>Languages spoken</h3><ul class="stack"><li>Arabic (native)</li><li>English (B2)</li></ul></div>
+      <div><h3>Soft skills</h3><ul class="stack"><li>Public speaking</li><li>Presentation</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let's work together</h2>
+    <p>I'm looking for a software engineering, machine learning or data analysis internship or part-time role. The fastest way to reach me is email or LinkedIn.</p>
+    <div class="btns">
+      <a class="btn solid" href="mailto:omarashour206@gmail.com">Email me</a>
+      <a class="btn" href="https://linkedin.com/in/omar-ashour-382246379" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/OmarAshour1" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="Omar_Ashour_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+    </div>
+    <span class="mail">omarashour206@gmail.com</span>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">© 2026 Omar Ashour Ragheb Abdelkarim · Alexandria, Egypt</div></footer>
+
+</body>
+</html>
